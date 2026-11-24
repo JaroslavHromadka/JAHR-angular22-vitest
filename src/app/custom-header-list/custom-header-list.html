@@ -1,0 +1,12 @@
+<div>
+    <ng-container 
+    [ngTemplateOutlet]="headerTemplate()" 
+    [ngTemplateOutletContext]="{ $implicit: headerData() }"></ng-container>
+    <div class="card">
+    @for(item of rowData(); track item) {
+    <ng-container 
+    [ngTemplateOutlet]="rowTemplate()" 
+    [ngTemplateOutletContext]="{ $implicit: item, index: $index, first: $first, last: $last, count: $count }"></ng-container>
+    }
+    </div>
+</div>

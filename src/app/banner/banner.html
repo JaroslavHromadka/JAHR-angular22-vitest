@@ -1,0 +1,33 @@
+<h1 id="header">{{ header() }}</h1>
+
+<p id="warning">{{ warning() }}</p>
+
+<button id="btn-result" (click)="onResult()">Result</button>
+
+<button id="btn-multiple-result" (click)="onMultipleResult()">Result multiple</button>
+
+
+@if (bannerService.currentUser()) {
+<p id="p-welcome">Welcome, {{ bannerService.currentUser()?.name }}!</p>
+} @else {
+<button id="btn-login" (click)="bannerService.login()">Login in</button>
+}
+
+<div>
+    <span *appRepeat="5; let i; let isFirst = first">⭐{{i}} @if(isFirst) { <span>First</span> }</span>
+</div>
+
+<div>
+    <span *appRepeat="2; let i; let isLast = last">⭐{{i}} @if(isLast) { <span>Last</span> }</span>
+</div>
+
+
+<div *appRepeat="2">
+    <span>Normal</span>
+</div>
+
+<ng-template [appRepeat]="2">
+    <div>
+        <span>Template</span>
+    </div>
+</ng-template>

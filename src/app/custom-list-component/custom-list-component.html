@@ -1,0 +1,7 @@
+<div>
+    @for(item of items(); track $index) {
+            <ng-container [ngTemplateOutlet]="templateItem()"
+                [ngTemplateOutletContext]="{$implicit: item, index: $index, last: $last}"></ng-container>
+
+    }
+</div>
