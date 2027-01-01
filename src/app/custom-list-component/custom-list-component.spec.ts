@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CustomListComponent } from './custom-list-component';
 
 describe('CustomListComponent', () => {
-  let component: CustomListComponent;
-  let fixture: ComponentFixture<CustomListComponent>;
+  let component: CustomListComponent<unknown>;
+  let fixture: ComponentFixture<CustomListComponent<unknown>>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

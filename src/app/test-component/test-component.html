@@ -1,0 +1,42 @@
+<div>
+    <h1 id="title">{{ title() }}</h1>
+    <h3 id="note">{{ note() }}</h3>
+</div>
+
+<div>
+    <button id="confirm" (click)="confirm()">Confirm</button>
+</div>
+
+<div>
+    <p id="original-price">
+        {{ price() }}
+    </p>
+
+    <p id="price-with-vat">
+        {{ priceWithVat() }}
+    </p>
+</div>
+
+<p id="count">
+    {{ count() }}
+</p>
+
+<button id="load-count" (click)="loadCount()">
+    Load count
+</button>
+
+<p id="loading-message">
+    @if (loading()) {
+    Načítám produkty...
+    }
+</p>
+
+<p id="error-message">
+    {{ errorMessage() }}
+</p>
+
+<ul id="product-list">
+    @for (product of products(); track product.id) {
+    <li>{{product.name}}</li>
+    }
+</ul>
